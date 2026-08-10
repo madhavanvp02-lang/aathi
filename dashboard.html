@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        SmartEdu Dashboard
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="background">
+
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+
+    </div>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🎓
+            </div>
+
+            <div>
+                <strong>SmartEdu</strong>
+                <span>Admin Panel</span>
+            </div>
+
+        </div>
+
+
+        <div class="menu">
+
+            <button
+                class="menu-item active"
+                onclick="showSection('overview')"
+            >
+                📊
+                Overview
+            </button>
+
+            <button
+                class="menu-item"
+                onclick="showSection('students')"
+            >
+                👨‍🎓
+                Students
+            </button>
+
+            <button
+                class="menu-item"
+                onclick="showSection('attendance')"
+            >
+                ✓
+                Attendance
+            </button>
+
+            <button
+                class="menu-item"
+                onclick="showSection('activities')"
+            >
+                📚
+                Activities
+            </button>
+
+        </div>
+
+
+        <a
+            href="index.html"
+            class="back-home"
+        >
+            ← Back to Home
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="dashboard">
+
+        <header class="dashboard-header">
+
+            <div>
+
+                <small>
+                    MONDAY, AUGUST 10, 2026
+                </small>
+
+                <h1>
+                    Good afternoon, Admin 👋
+                </h1>
+
+                <p>
+                    Here's what's happening in your classroom today.
+                </p>
+
+            </div>
+
+            <button
+                class="profile"
+                onclick="alert('Admin Profile')"
+            >
+                👤
+            </button>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+
+        <section
+            id="overview"
+            class="dashboard-section"
+        >
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        👨‍🎓
+                    </div>
+
+                    <div>
+                        <span>Total Students</span>
+                        <strong id="totalStudents">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        📚
+                    </div>
+
+                    <div>
+                        <span>Activities</span>
+                        <strong id="totalActivities">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✓
+                    </div>
+
+                    <div>
+                        <span>Attendance</span>
+                        <strong id="attendancePercentage">
+                            0%
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ⭐
+                    </div>
+
+                    <div>
+                        <span>Active Classes</span>
+                        <strong>
+                            08
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+                            <span>Attendance Overview</span>
+                            <h3>
+                                Weekly Performance
+                            </h3>
+                        </div>
+
+                        <span class="trend">
+                            +8.4%
+                        </span>
+
+                    </div>
+
+                    <div class="big-chart">
+
+                        <div class="bar">
+                            <i style="height:60%"></i>
+                            <span>Mon</span>
+                        </div>
+
+                        <div class="bar">
+                            <i style="height:75%"></i>
+                            <span>Tue</span>
+                        </div>
+
+                        <div class="bar">
+                            <i style="height:82%"></i>
+                            <span>Wed</span>
+                        </div>
+
+                        <div class="bar">
+                            <i style="height:68%"></i>
+                            <span>Thu</span>
+                        </div>
+
+                        <div class="bar">
+                            <i style="height:91%"></i>
+                            <span>Fri</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-title">
+
+                        <div>
+                            <span>Quick Actions</span>
+                            <h3>
+                                Manage Classroom
+                            </h3>
+                        </div>
+
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button
+                            onclick="showSection('students')"
+                        >
+                            👨‍🎓
+                            <span>Add Student</span>
+                        </button>
+
+                        <button
+                            onclick="showSection('attendance')"
+                        >
+                            ✓
+                            <span>Mark Attendance</span>
+                        </button>
+
+                        <button
+                            onclick="showSection('activities')"
+                        >
+                            📚
+                            <span>New Activity</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENTS -->
+
+        <section
+            id="students"
+            class="dashboard-section hidden"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <small>CLASSROOM</small>
+                    <h2>Students</h2>
+                </div>
+
+                <button
+                    class="primary-button"
+                    onclick="openStudentModal()"
+                >
+                    + Add Student
+                </button>
+
+            </div>
+
+            <div class="table-panel">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll No.</th>
+                            <th>Class</th>
+                            <th>Email</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="studentTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ATTENDANCE -->
+
+        <section
+            id="attendance"
+            class="dashboard-section hidden"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <small>DAILY RECORD</small>
+                    <h2>Attendance</h2>
+                </div>
+
+            </div>
+
+            <div class="attendance-form">
+
+                <select id="attendanceStudent">
+                    <option value="">
+                        Select Student
+                    </option>
+                </select>
+
+                <input
+                    type="date"
+                    id="attendanceDate"
+                >
+
+                <select id="attendanceStatus">
+
+                    <option value="Present">
+                        Present
+                    </option>
+
+                    <option value="Absent">
+                        Absent
+                    </option>
+
+                    <option value="Late">
+                        Late
+                    </option>
+
+                </select>
+
+                <button
+                    class="primary-button"
+                    onclick="markAttendance()"
+                >
+                    Save Attendance
+                </button>
+
+            </div>
+
+
+            <div class="table-panel">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Student</th>
+                            <th>Roll No.</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="attendanceTable">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVITIES -->
+
+        <section
+            id="activities"
+            class="dashboard-section hidden"
+        >
+
+            <div class="section-heading">
+
+                <div>
+                    <small>CURRICULUM</small>
+                    <h2>Learning Activities</h2>
+                </div>
+
+                <button
+                    class="primary-button"
+                    onclick="openActivityModal()"
+                >
+                    + New Activity
+                </button>
+
+            </div>
+
+
+            <div
+                class="activity-grid"
+                id="activityGrid"
+            >
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- STUDENT MODAL -->
+
+    <div
+        id="studentModal"
+        class="modal"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="close"
+                onclick="closeStudentModal()"
+            >
+                ×
+            </button>
+
+            <h2>
+                Add Student
+            </h2>
+
+            <input
+                id="studentName"
+                placeholder="Student name"
+            >
+
+            <input
+                id="studentRoll"
+                placeholder="Roll number"
+            >
+
+            <input
+                id="studentClass"
+                placeholder="Class e.g. 10-A"
+            >
+
+            <input
+                id="studentEmail"
+                placeholder="Email"
+            >
+
+            <button
+                class="primary-button full"
+                onclick="addStudent()"
+            >
+                Add Student
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACTIVITY MODAL -->
+
+    <div
+        id="activityModal"
+        class="modal"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="close"
+                onclick="closeActivityModal()"
+            >
+                ×
+            </button>
+
+            <h2>
+                Create Activity
+            </h2>
+
+            <input
+                id="activityTitle"
+                placeholder="Activity title"
+            >
+
+            <input
+                id="activitySubject"
+                placeholder="Subject"
+            >
+
+            <textarea
+                id="activityDescription"
+                placeholder="Description"
+            ></textarea>
+
+            <input
+                type="date"
+                id="activityDate"
+            >
+
+            <button
+                class="primary-button full"
+                onclick="addActivity()"
+            >
+                Create Activity
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
